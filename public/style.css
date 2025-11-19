@@ -1,0 +1,498 @@
+/* === Global Styling === */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top left, #050507, #000);
+  color: #e0e0e0;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* === Smart Header === */
+.smart-header {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  color: #fff;
+  text-align: center;
+  overflow: hidden;
+  background: linear-gradient(180deg, #001f33, #000a14);
+  box-shadow: 0 0 40px #00ffff33;
+}
+
+.smart-header .overlay {
+  position: absolute;
+  inset: 0;
+  background: url(sd.image.png) repeat;
+  opacity: 0.25;
+  z-index: 1;
+}
+
+.header-content {
+  position: relative;
+  z-index: 2;
+  top: 50%;
+  transform: translateY(-50%);
+  animation: fadeInUp 1.5s ease-in-out;
+}
+
+.smart-header h1 {
+  font-size: 2.3rem;
+  color: #00ffff;
+  text-shadow: 0 0 25px #00ffff, 0 0 45px #0088ff;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+}
+
+.smart-header p {
+  font-size: 1.1rem;
+  color: #b3faff;
+  text-shadow: 0 0 10px #00ccff;
+}
+
+/* System Status */
+.status-bar {
+  margin-top: 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  background: rgba(0, 50, 70, 0.4);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  border: 1px solid #00ffff55;
+  box-shadow: 0 0 15px #00ffff33;
+}
+
+.status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #00ff80;
+  box-shadow: 0 0 10px #00ff80;
+  margin-right: 8px;
+  animation: pulse 1.5s infinite;
+}
+
+.status-text {
+  font-size: 0.95rem;
+  color: #ccffff;
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 0.5px;
+}
+
+/* Status color modifiers */
+.status-dot.online {
+  background: #00ff80;
+  box-shadow: 0 0 10px #00ff80;
+}
+.status-text.online { color: #ccffff; }
+
+.status-dot.offline {
+  background: #ff4d4d;
+  box-shadow: 0 0 10px #ff4d4d;
+}
+.status-text.offline {
+  color: #ffb3b3;
+}
+
+/* === Tributary Cards Grid === */
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.2rem;
+  padding: 2rem;
+  justify-content: center;
+}
+
+/* === Tributary Card Base === */
+.card {
+  background: rgba(15, 15, 25, 0.9);
+  border-radius: 14px;
+  border: 3px solid #000;
+  box-shadow: 0 0 8px #00ffff44, inset 0 0 20px rgba(0,255,255,0.05);
+  padding: 1rem;
+  text-align: center;
+  transition: 0.4s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Disable pointer blocking from pseudo-elements */
+.card::before,
+.card::after {
+  pointer-events: none;
+}
+
+/* Pulse animation wrapper — base state */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  z-index: 0;
+  opacity: 0.6;
+  transition: 0.3s ease;
+}
+
+/* === Status-specific glowing pulse === */
+
+/* Normal (Green Pulse) */
+.card[data-name="Tributary 1"],
+.card[data-name="Tributary 4"],
+.card:has(.normal) {
+  box-shadow: 0 0 25px #00ff99aa, inset 0 0 20px rgba(0,255,155,0.2);
+  animation: pulseGreen 2s infinite alternate;
+}
+@keyframes pulseGreen {
+  0% { box-shadow: 0 0 20px #00ff99aa, inset 0 0 10px rgba(0,255,155,0.2); }
+  100% { box-shadow: 0 0 40px #00ff99, inset 0 0 25px rgba(0,255,155,0.3); }
+}
+
+/* Warning (Yellow Pulse) */
+.card:has(.warning) {
+  box-shadow: 0 0 25px #ffcc00aa, inset 0 0 20px rgba(255,204,0,0.15);
+  animation: pulseYellow 2s infinite alternate;
+}
+@keyframes pulseYellow {
+  0% { box-shadow: 0 0 20px #ffcc00aa, inset 0 0 10px rgba(255,204,0,0.1); }
+  100% { box-shadow: 0 0 40px #ffcc00, inset 0 0 25px rgba(255,204,0,0.2); }
+}
+
+/* Blocked (Red Pulse) */
+.card:has(.blocked) {
+  box-shadow: 0 0 25px #ff0033aa, inset 0 0 20px rgba(255,0,0,0.15);
+  animation: pulseRed 2s infinite alternate;
+}
+@keyframes pulseRed {
+  0% { box-shadow: 0 0 20px #ff0033aa, inset 0 0 10px rgba(255,0,0,0.1); }
+  100% { box-shadow: 0 0 40px #ff0033, inset 0 0 25px rgba(255,0,0,0.2); }
+}
+
+/* === Button consistency === */
+.status {
+  margin-top: 0.8rem;
+  padding: 0.6rem;
+  border-radius: 6px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  border: none;
+  width: 100%;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+  z-index: 3;
+  appearance: none;
+  display: inline-block;
+}
+
+.status:hover {
+  transform: scale(1.05);
+}
+
+/* Button Colors */
+.normal {
+  background: #00ff99;
+  color: #111;
+}
+.warning {
+  background: #ffcc00;
+  color: #111;
+}
+.blocked {
+  background: #ff0033;
+  color: #fff;
+}
+
+/* Blocked */
+.blocked {
+  background: rgba(25, 0, 0, 0.9);
+  color: #ff7f06;
+  box-shadow: 0 0 25px #ff0033, 0 0 45px #c40c3a;
+  border: 1px solid #000;
+  animation: pulseRed 1.5s infinite alternate;
+}
+
+/* === Button Animations === */
+@keyframes pulseGreen {
+  0% { box-shadow: 0 0 10px #00ff99; }
+  100% { box-shadow: 0 0 25px #00ff99; }
+}
+@keyframes pulseYellow {
+  0% { box-shadow: 0 0 10px #ffcc00; }
+  100% { box-shadow: 0 0 25px #ffcc00; }
+}
+@keyframes pulseRed {
+  0% { box-shadow: 0 0 15px #ff0033; }
+  100% { box-shadow: 0 0 35px #ff0033; }
+}
+
+/* === Popup Window === */
+.popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(10, 10, 15, 0.97);
+  padding: 1.5rem;
+  border: 3px solid #000;
+  border-radius: 14px;
+  display: none;
+  z-index: 10;
+  width: 90%;
+  max-width: 700px;
+  color: #e0e0e0;
+  box-shadow: 0 0 40px #00ffff66;
+  backdrop-filter: blur(8px);
+}
+
+.close-btn {
+  background: #00bcd4;
+  color: white;
+  border: none;
+  padding: 0.5rem 1.5rem;
+  margin-top: 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  box-shadow: 0 0 10px #00ffff;
+  transition: 0.3s;
+}
+
+.close-btn:hover {
+  background: #00e6ff;
+  box-shadow: 0 0 20px #00ffff;
+}
+
+/* === Chart Area === */
+canvas {
+  margin-top: 1rem;
+  width: 100% !important;
+  height: 300px !important;
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  border: 2px solid #000;
+  box-shadow: inset 0 0 20px #00ffff33, 0 0 15px #00ffff22;
+}
+
+/* === Analytics Section === */
+.analytics-panel {
+  margin: 2rem auto;
+  padding: 2rem;
+  max-width: 1200px;
+  border: 3px solid #00ffff66;
+  border-radius: 16px;
+  background: rgba(0, 15, 25, 0.7);
+  box-shadow: 0 0 25px #00ffff33, inset 0 0 20px #00ffff11;
+  backdrop-filter: blur(6px);
+  text-align: center;
+  position: relative;
+}
+
+.analytics-panel h2 {
+  color: #00ffff;
+  text-shadow: 0 0 15px #00ffff, 0 0 25px #0099ff;
+  margin-bottom: 1.5rem;
+}
+
+/* === Charts Layout === */
+.charts-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  justify-items: center;
+  align-items: stretch;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.chart-box {
+  background: rgba(0, 0, 0, 0.55);
+  border: 2px solid #00ffff55;
+  border-radius: 12px;
+  box-shadow: 0 0 25px #00ffff33;
+  padding: 1rem;
+  width: 96 %;
+  text-align: center;
+  transition: 0.4s ease;
+}
+
+.chart-box:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 30px #00ffff99;
+}
+
+.chart-box h3 {
+  color: #00ffff;
+  text-shadow: 0 0 10px #00ffff;
+  margin-bottom: 0.8rem;
+}
+
+/* === Realistic Drainage Section === */
+.realistic-section {
+  padding: 2rem;
+  text-align: center;
+  background: rgba(5, 10, 20, 0.9);
+  box-shadow: 0 0 40px #00ffff33 inset;
+  border-top: 2px solid #00ffff44;
+  margin-top: 2rem;
+  border-radius: 12px;
+}
+
+.section-title {
+  color: #00ffff;
+  text-shadow: 0 0 15px #00ffff, 0 0 25px #0099ff;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.realistic-section .desc {
+  color: #ccc;
+  max-width: 850px;
+  margin: 0 auto 2rem;
+  line-height: 1.6;
+}
+
+/* === Gallery Layout === */
+.image-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.gallery-item {
+  background: rgba(0, 20, 30, 0.7);
+  border: 2px solid #000;
+  border-radius: 12px;
+  box-shadow: 0 0 20px #00ffff33;
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.gallery-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px #00ffffaa;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-bottom: 2px solid #00ffff33;
+  display: block;
+}
+
+.gallery-item p {
+  padding: 0.8rem;
+  font-size: 0.95rem;
+  color: #00e6ff;
+  line-height: 1.4;
+}
+
+/* === Footer === */
+footer {
+  text-align: center;
+  margin-top: 2rem;
+  padding: 1rem;
+  border-top: 2px solid #00ffff44;
+  background: rgba(0, 0, 0, 0.8);
+  box-shadow: 0 -5px 20px #00ffff33;
+}
+
+footer h3 {
+  color: #00ffff;
+  text-shadow: 0 0 10px #00ffff, 0 0 20px #00bfff;
+  margin: 0.5rem 0;
+  animation: glowPulse 2s infinite alternate;
+}
+
+footer a {
+  color: #00ffff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+footer a:hover {
+  color: #fff;
+  text-shadow: 0 0 12px #00ffff;
+}
+
+footer p {
+  color: #bbb;
+  margin: 0.3rem 0;
+  font-size: 0.9rem;
+}
+
+/* === Animations === */
+@keyframes glowPulse {
+  from { text-shadow: 0 0 10px #00ffff; }
+  to { text-shadow: 0 0 25px #00ffff, 0 0 50px #00bfff; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.6; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* === Responsive Design === */
+@media (max-width: 900px) {
+  .charts-container {
+    grid-template-columns: 1fr;
+  }
+  .chart-box {
+    width: 90%;
+  }
+  .image-gallery {
+    grid-template-columns: 1fr;
+  }
+}
+/* ensure decorative pseudo-elements don't block clicks */
+.card::before,
+.card::after {
+  pointer-events: none;
+  z-index: 0; /* stay behind card content */
+}
+
+/* make status an actual clickable button and place above pseudo elements */
+.status {
+  margin-top: 0.8rem;
+  padding: 0.6rem;
+  border-radius: 6px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  border: none;
+  width: 100%;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+
+  /* important for interactivity & consistent look */
+  position: relative;
+  z-index: 3;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  display: inline-block;
+}
+
+/* small safety: ensure any inner elements also receive clicks */
+.card * {
+  pointer-events: auto;
+}
